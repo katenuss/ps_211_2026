@@ -28,7 +28,7 @@ align: lt
    - Review sheet will be posted today or tomorrow.
     - Focuses on Lectures 15 - 19.
     - **NO MAKE-UPS**
-- Office hours: Tuesdays, 8:45 – 10:45 a.m. (Kate)
+- Office hours: Tuesdays, 8:45 – 10:45 a.m. (Kate); Wednesdays, 2:30 – 3:30 p.m. (Rola)
 - Discussion 13 (Wed. 12/9): course wrap-up & Exam 4 practice.
 - ==Course evaluations== are open.
 

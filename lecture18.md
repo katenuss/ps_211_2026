@@ -306,7 +306,44 @@ $$\widehat{\text{College GPA}} = 0.555 \times \text{HS GPA} + 1.18$$
 
 </p>
 
-<p v-click><StickyNote color="amber-light" title="What you need" width="100%">Interpret b and a in words, and plug one value into an equation. R finds the numbers.</StickyNote></p>
+<p v-click><StickyNote color="amber-light" title="You won't calculate b or a by hand" width="100%">R finds the slope and intercept for you. What you <b>do</b> need: explain what b and a mean in words, and plug an X into the equation to get a prediction, like the two above.</StickyNote></p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+columns: is-7-5
+---
+
+:: title ::
+# What the slope means, in a picture
+
+:: left ::
+
+<img src="/images/lecture18/slope_rise_run.png" alt="The GPA regression line: moving 1 point right on high school GPA, from 3.0 to 4.0, the line rises 0.555 points, from 2.84 to 3.40" class="w-full mx-auto"/>
+
+:: right ::
+
+<div class="text-[15px] leading-snug">
+
+The slope is **rise over run**: how far the line goes **up** for every 1 step **to the right**.
+
+- **Run:** move 1 point along the x-axis (high school GPA 3.0 → 4.0).
+- **Rise:** the line goes up 0.555 (predicted college GPA 2.84 → 3.40).
+
+</div>
+
+<p v-click>
+
+<div class="text-[15px] leading-snug">
+
+**In words:** students whose high school GPA is 1 point higher are *predicted* to have a college GPA about 0.56 points higher, **on average**.
+
+</div>
+
+</p>
+
+<p v-click><StickyNote color="amber-light" title="Two words to keep" width="100%"><b>Predicted</b>: it's the line, not any one student; most points sit above or below it. <b>On average</b>: and not "raising your GPA raises college GPA." This is observational data.</StickyNote></p>
 
 ---
 layout: top-title-two-cols
@@ -315,51 +352,86 @@ align: lt-lt-lt
 ---
 
 :: title ::
-# Multiple choice practice: slope and intercept
+# Where the slope comes from: *r*, in the units of the data
 
 :: left ::
 
-$$\widehat{\text{College GPA}} = 0.555 \times \text{HS GPA} + 1.18$$
+<div class="text-[15px] leading-snug">
 
-<Admonition title="Multiple choice 3" color="teal-light" width="100%">
+Last lecture: *r* = .45 between high school and college GPA. *r* has no units. The slope is the same relationship, **converted into the units of X and Y**:
 
-What does the slope (0.555) mean?
+$$b = r \times \frac{s_Y}{s_X}$$
 
-- **A)** College GPA is 55.5% of high school GPA.
-- **B)** Students whose high school GPA is 1 point higher are predicted to have a college GPA about 0.56 points higher.
-- **C)** Raising your high school GPA by 1 point will raise your college GPA by 0.56.
-- **D)** The correlation is .555.
+*s*<sub>Y</sub> and *s*<sub>X</sub> are the **standard deviations** of the outcome and the predictor: the same SD from earlier in the course, computed on each variable separately (`sd()` in R).
 
-</Admonition>
 
-<Admonition title="Answer" color="green-light" width="100%" v-click>
+</div>
 
-**B.** \(C) is causal. (D): the slope and *r* are different numbers (*r* = .45 here).
+<p v-click>
 
-</Admonition>
+<div class="text-[15px] leading-snug">
+
+For our data: *r* = .447; college GPA has *s*<sub>Y</sub> = 0.465 and high school GPA has *s*<sub>X</sub> = 0.375:
+
+$$b = .447 \times \frac{0.465}{0.375} = 0.555$$
+
+</div>
+
+</p>
 
 :: right ::
 
 <p v-click>
 
-<Admonition title="Multiple choice 4" color="teal-light" width="100%">
+<div class="text-[14px] leading-tight">
 
-What does the intercept (1.18) mean here?
+**What this tells you**
 
-- **A)** The average college GPA
-- **B)** The lowest possible college GPA
-- **C)** The college GPA of students who didn't attend high school
-- **D)** The predicted college GPA for a high school GPA of 0, which is far outside the data (the lowest was 2.34), so it isn't meaningful on its own
+- **Same sign as *r*.** Negative *r*, negative slope.
+- ***r* = 0 → b = 0.** Flat line: X doesn't help predict Y.
+- **b depends on the units.** Put GPA out of 100 instead of 4 and b changes; *r* doesn't.
+- **b ≠ *r*.** They're equal only if X and Y have the same SD.
+- **Why multiply by the SDs?** *r* says how many SDs Y moves per SD of X. Multiplying by *s*<sub>Y</sub>/*s*<sub>X</sub> turns "SDs per SD" into "GPA points per GPA point."
 
-</Admonition>
+</div>
 
 </p>
 
-<p v-click><Admonition title="Answer" color="green-light" width="100%">
+<p v-click><StickyNote color="amber-light" title="You won't compute this by hand" width="100%">R does it. But it explains why a regression and a correlation on the same data always agree on direction and significance.</StickyNote></p>
 
-**D.** The intercept is needed to place the line, but X = 0 is often impossible or outside the data. Interpret it cautiously.
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+columns: is-7-5
+---
 
-</Admonition></p>
+:: title ::
+# The intercept: where the line crosses X = 0
+
+:: left ::
+
+<img src="/images/lecture18/intercept_extrapolate.png" alt="The GPA regression line extended back to a high school GPA of 0, where it crosses at 1.18, far from the data, which run from 2.34 to 4.0" class="w-full mx-auto"/>
+
+:: right ::
+
+<div class="text-[15px] leading-snug">
+
+The **intercept** (a = 1.18) is the predicted Y when X = 0: where the line would cross the y-axis if you extended it.
+
+</div>
+
+<p v-click>
+
+<div class="text-[15px] leading-snug">
+
+But no student in the data had a high school GPA below 2.34. Predicting for X = 0 means stretching the line far past the data (**extrapolating**), so 1.18 doesn't describe any real student.
+
+</div>
+
+</p>
+
+<p v-click><StickyNote color="amber-light" title="Why keep it, then?" width="100%">The line needs a starting height to sit in the right place: slope alone says how steep, intercept says how high. Interpret it only when X = 0 is meaningful and inside the data (e.g., 0 hours of studying).</StickyNote></p>
 
 ---
 layout: top-title-two-cols
@@ -368,31 +440,36 @@ align: lt-lt-lt
 ---
 
 :: title ::
-# Where the name "regression" comes from
+# What the regression line represents
 
 :: left ::
 
-In the 1880s, Francis Galton measured the heights of **934 adult children** and their parents (panel F last week, *r* = .32).
+The regression line is a **prediction rule** for Y based on X.
 
-- The slope predicting a child's height from the parents' average height was only **0.64**.
-- Parents 3 inches taller than average had children predicted to be only about **2 inches** taller than average. Very short parents had children closer to average, too.
+<p v-click>
 
-Galton called this "regression toward mediocrity." We call it **regression to the mean**.
+At each value of X, the line gives our **best guess for the average Y** of people with that X. Individual people scatter above and below it; the line tracks the middle.
+
+</p>
+
+<p v-click>
+
+For the GPA data: among students with a 3.0 in high school, the average college GPA is predicted to be about 2.84. Some will be higher, some lower.
+
+</p>
 
 :: right ::
 
-<div class="flex flex-col items-start">
-<SpeechBubble color="amber-light" shape="round" position="bl" maxWidth="24rem">
+<p v-click><Admonition title="Another example" color="teal-light" width="100%">
 
-Whenever two variables are imperfectly correlated, extreme scores on one are paired, on average, with less extreme scores on the other. It's statistics, not biology.
+A therapist counts the number of stressful life events each client had in the past 2 years and records their current depression scores. The best-fitting line is:
 
-</SpeechBubble>
-<div class="ml-2 -mt-1"><IceCream :size="60" mood="blissful" color="#FDA7DC" /></div>
-</div>
+$$\widehat{\text{Depression}} = 2 \times \text{Events} + 10$$
 
-<p v-click><StickyNote color="amber-light" title="Why researchers care" width="100%">Pick people for a study <i>because</i> they scored extremely (the most anxious, the worst readers), and their next scores will tend to be less extreme even with no treatment at all. A control group protects you.</StickyNote></p>
+- **Slope (2):** each additional stressful event predicts a depression score 2 points higher.
+- **Intercept (10):** the predicted score for a client with **0** events. Here X = 0 is possible and meaningful, so the intercept has a real interpretation, unlike in the GPA example.
 
-<div class="text-xs text-gray-500 mt-2">Galton (1886), <i>Journal of the Anthropological Institute</i>; R package <code>HistData</code> (<code>GaltonFamilies</code>).</div>
+</Admonition></p>
 
 ---
 layout: top-title-two-cols
@@ -432,41 +509,14 @@ align: lt-lt-lt
 ---
 
 :: title ::
-# Multiple choice practice: least squares
-
-:: left ::
-
-<Admonition title="Multiple choice 5" color="teal-light" width="100%">
-
-Which describes, in words, the regression line that OLS finds?
-
-- **A)** The line that makes the sum of squared differences between actual and predicted Y as small as possible
-- **B)** The line through the two most extreme points
-- **C)** The line with an equal number of points above and below it
-- **D)** The line with the largest slope
-
-</Admonition>
-
-:: right ::
-
-<Admonition title="Answer" color="green-light" width="100%" v-click>
-
-**A.** "Least squares" means the smallest SSE. (B) ignores every other point. \(C) describes a median-type line, not OLS.
-
-</Admonition>
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
----
-
-:: title ::
 # How far off are the predictions?
 
 :: left ::
 
-Predictions are never perfect: people differ for reasons the predictor doesn't capture, and measurement is noisy.
+Predictions are never perfect. Error comes from:
+- **Unexplained variance:** other factors that affect Y but aren't in the model
+- **Random noise** in measurement
+- **Individual differences** among people
 
 The **standard error of the estimate** is roughly the typical distance of the points from the line:
 
@@ -520,6 +570,40 @@ $$PRE = \frac{SSE_\text{mean} - SSE_\text{regression}}{SSE_\text{mean}} = \frac{
 </p>
 
 ---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# What different R² values look like
+
+:: content ::
+
+<div class="grid grid-cols-2 gap-6">
+<div>
+
+<img src="/images/lecture17/pre2.png" alt="Points close to the regression line: SSE drops from 1096 with the mean to 25 with the line, R squared .98" class="w-full"/>
+
+**R² = .98.** Points hug the line, so it removes almost all of the error from guessing the mean.
+
+</div>
+<div v-click>
+
+<img src="/images/lecture17/pre3.png" alt="Points widely scattered around the regression line: SSE drops from 3333 with the mean to 2369 with the line, R squared .29" class="w-full"/>
+
+**R² = .29.** The line still helps, but most of the scatter remains: predictions are rough.
+
+</div>
+</div>
+
+<p v-click>
+
+Red lines: errors from predicting the mean for everyone. Blue lines: errors from the regression line. **R² is the share of the red error that the blue line gets rid of.**
+
+</p>
+
+---
 layout: top-title-two-cols
 color: indigo-light
 align: lt-lt-lt
@@ -554,24 +638,60 @@ Both: **variance explained by the model ÷ total variance in the outcome**.
 layout: top-title-two-cols
 color: indigo-light
 align: lt-lt-lt
+columns: is-6-6
 ---
 
 :: title ::
-# Is the prediction better than chance?
+# Is the prediction better than chance? Two tests
 
 :: left ::
 
-R² describes our sample. Is it bigger than 0 in the **population**, or could it be chance?
+<div class="text-[15px] leading-snug">
 
-- An ***F* test** for the whole model: does it explain a significant amount of variance? (Same logic as ANOVA.)
-- A ***t* test** for each slope: H₀: the population slope is 0.
+R² = .20 and b = 0.555 describe **our sample**. Would we see a relationship in the **population**, or could this be sampling luck? R gives two tests, which ask two different questions:
 
-With one predictor, these ask the same question, and give the same *p* as the correlation test (*t* = 7.36 in both).
+</div>
+
+<div class="grid grid-cols-1 gap-2 mt-2 text-[14px] leading-snug">
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**The *F* test: is the whole model useful?**
+H₀: the model predicts no better than guessing the mean (population R² = 0). Same signal ÷ noise logic as ANOVA: variance explained ÷ leftover variance.
+`F-statistic: 54.15 on 1 and 217 DF, p-value: 3.78e-12`
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**The *t* test: is this one slope different from 0?**
+H₀: in the population, the slope for high school GPA is 0 (a flat line).
+`hs_gpa  0.55501  0.07542  7.359  3.78e-12`
+
+</div>
+</div>
 
 :: right ::
 
-<p v-click><StickyNote color="amber-light" title="Size vs. significance, again" width="100%">With a large enough sample, even a small R² can be significant. Report R² (how much is explained) along with the <i>p</i> value.</StickyNote></p>
+<p v-click>
 
+<div class="text-[15px] leading-snug">
+
+**With one predictor, they're the same question.** The whole model *is* that one slope, so "is the model useful?" and "is the slope ≠ 0?" can't come apart: *F* = *t*², 7.36² = 54.2, and the *p* values are identical. It's also the same *p* as last lecture's correlation test.
+
+</div>
+
+</p>
+
+<p v-click>
+
+<div class="text-[15px] leading-snug">
+
+**With several predictors (multiple regression, next), they differ.** *F* asks whether the predictors **together** beat the mean. Each *t* asks whether **that** predictor adds something **over and above the others**. The model can be significant while one predictor isn't.
+
+</div>
+
+</p>
+
+<p v-click><StickyNote color="amber-light" title="Size vs. significance, again" width="100%">With a large enough sample, even a small R² can be significant. Report R² (how much is explained) along with the <i>p</i> value.</StickyNote></p>
 ---
 layout: top-title-two-cols
 color: indigo-light
@@ -613,6 +733,8 @@ F-statistic: 54.15 on 1 and 217 DF,  p-value: 3.783e-12
 - **F-statistic:** the test of the whole model
 
 </div>
+
+<p v-click><StickyNote color="amber-light" title="In words" width="100%">Each extra point of high school GPA predicts 0.56 more points of college GPA. High school GPA explains 20% of the variance in college GPA, and the relationship is significant (<i>p</i> < .001).</StickyNote></p>
 
 ---
 layout: top-title-two-cols
@@ -658,49 +780,31 @@ align: lt-lt-lt
 ---
 
 :: title ::
-# Multiple choice practice: reading `lm()` output
+# A fun aside: where the name "regression" comes from
 
 :: left ::
 
-<Admonition title="Multiple choice 6" color="teal-light" width="100%">
+In the 1880s, Francis Galton measured the heights of **934 adult children** and their parents (panel F last week, *r* = .32).
 
-In the output, what does `Pr(>|t|) = 3.78e-12` in the `hs_gpa` row test?
+- The slope predicting a child's height from the parents' average height was only **0.64**.
+- Parents 3 inches taller than average had children predicted to be only about **2 inches** taller than average. Very short parents had children closer to average, too.
 
-- **A)** Whether the intercept is 0
-- **B)** Whether college GPA is normally distributed
-- **C)** Whether the model predicts perfectly
-- **D)** Whether the population slope for high school GPA is 0; it almost certainly isn't
-
-</Admonition>
-
-<Admonition title="Answer" color="green-light" width="100%" v-click>
-
-**D.** Each row's *t* test asks whether that coefficient is 0 in the population. (A) is the `(Intercept)` row.
-
-</Admonition>
+Galton called this "regression toward mediocrity." We call it **regression to the mean**.
 
 :: right ::
 
-<p v-click>
+<div class="flex flex-col items-start">
+<SpeechBubble color="amber-light" shape="round" position="bl" maxWidth="24rem">
 
-<Admonition title="Multiple choice 7" color="teal-light" width="100%">
+Whenever two variables are imperfectly correlated, extreme scores on one are paired, on average, with less extreme scores on the other. It's statistics, not biology.
 
-What does `Multiple R-squared: 0.1997` tell you?
+</SpeechBubble>
+<div class="ml-2 -mt-1"><IceCream :size="60" mood="blissful" color="#FDA7DC" /></div>
+</div>
 
-- **A)** High school GPA causes 20% of college GPA.
-- **B)** Predictions using high school GPA have 20% less squared error than just guessing the mean college GPA.
-- **C)** Predictions are right 20% of the time.
-- **D)** 20% of students were predicted correctly.
+<p v-click><StickyNote color="amber-light" title="Why researchers care" width="100%">Pick people for a study <i>because</i> they scored extremely (the most anxious, the worst readers), and their next scores will tend to be less extreme even with no treatment at all. A control group protects you.</StickyNote></p>
 
-</Admonition>
-
-</p>
-
-<p v-click><Admonition title="Answer" color="green-light" width="100%">
-
-**B.** That is the PRE definition of R². (A) is causal; \(C) and (D) treat it as an accuracy rate.
-
-</Admonition></p>
+<div class="text-xs text-gray-500 mt-2">Galton (1886), <i>Journal of the Anthropological Institute</i>; R package <code>HistData</code> (<code>GaltonFamilies</code>).</div>
 
 ---
 layout: section
@@ -730,12 +834,20 @@ $$\hat{Y} = b_1X_1 + b_2X_2 + \dots + a$$
 
 That is what makes it different from a set of separate correlations.
 
+<p v-click>
+
+Examples: predicting GPA from hours studied **and** attendance; predicting depression from stress **and** sleep **and** social support.
+
+</p>
+
 :: right ::
 
 **Why use more than one predictor?**
 - Better predictions (higher R²)
 - Ask whether a predictor matters **over and above** the others, the same idea as a partial correlation
-- Statistically control for possible confounds
+- Statistically control for possible confounds (reducing **omitted-variable bias**: a predictor looking important only because a related variable was left out)
+
+Each predictor gets credit only for its **own slice** of the variance in Y.
 
 <p v-click><StickyNote color="amber-light" title="Still not an experiment" width="100%">Controlling for the confounds you measured doesn't rule out the ones you didn't. Only random assignment does that.</StickyNote></p>
 
@@ -799,13 +911,88 @@ align: lt-lt-lt
 ---
 
 :: title ::
+# Which predictor matters more?
+
+:: left ::
+
+Predicting house prices from square footage and number of bedrooms:
+
+- Square footage: **b = 150** (each extra square foot, $150 more)
+- Bedrooms: **b = 20,000** (each extra bedroom, $20,000 more)
+
+<p v-click><Admonition title="Question" color="teal-light" width="100%">
+
+Which predictor has a larger impact on price?
+
+</Admonition></p>
+
+<p v-click><Admonition title="Answer" color="green-light" width="100%">
+
+You can't tell from the b's. Square footage runs into the thousands; bedrooms is a small integer. "One unit" means something very different for each.
+
+</Admonition></p>
+
+:: right ::
+
+<p v-click>
+
+Convert both slopes to **standard deviation units** (standardized slopes, β):
+
+- Square footage: **β = 0.6**
+- Bedrooms: **β = 0.4**
+
+</p>
+
+<p v-click>
+
+Now they're on the same scale: a 1-SD increase in square footage predicts a bigger change in price than a 1-SD increase in bedrooms. **Square footage has the larger impact.**
+
+</p>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# What is a standardized slope (β)?
+
+:: content ::
+
+<img src="/images/lecture18/beta_zscore.png" alt="Left: GPA data in original units, slope 0.555 GPA points per GPA point. Right: same data after z-scoring both variables, slope 0.45 SD per SD" class="w-4/5 mx-auto"/>
+
+<div class="grid grid-cols-2 gap-6 text-[15px] leading-snug">
+<div v-click>
+
+**How you get it:** convert X and Y to **z-scores** (subtract the mean, divide by the SD), then fit the line again. Same points, same pattern; only the axis units change, to **SDs**.
+
+**How you read it:** a **1-SD** increase in X predicts a **β-SD** change in Y. Here: a student 1 SD above average in high school GPA is predicted to be **0.45 SD** above average in college GPA.
+
+</div>
+<div v-click>
+
+**With one predictor, β = *r*.** Recall b = *r* × *s*<sub>Y</sub>/*s*<sub>X</sub>. After z-scoring, both SDs are 1, so b becomes *r* (.45 here).
+
+**With several predictors,** β is no longer *r*: it's the relationship in SD units **holding the other predictors constant**. Because every β is in the same units, you can compare them.
+
+</div>
+</div>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
 # Unstandardized vs. standardized slopes
 
 :: left ::
 
 **Unstandardized slopes (b)** are in the variables' **original units** ("0.47 GPA points per high school GPA point"). Easy to use for predictions; hard to compare across predictors measured on different scales.
 
-**Standardized slopes (β, "beta")** come from z-scoring every variable first, so they're in **SD units**: "a 1-SD increase in X predicts a β-SD change in Y." Easy to compare; less concrete.
+**Standardized slopes (β, "beta")** come from z-scoring every variable first, so they're in **SD units**: "a 1-SD increase in X predicts a β-SD change in Y." Easy to compare; less concrete. (The standardized intercept is the predicted Y when X is at its **mean**, since z = 0 there.)
 
 :: right ::
 
@@ -831,36 +1018,6 @@ align: lt-lt-lt
 ---
 
 :: title ::
-# Multiple choice practice: which predictor?
-
-:: left ::
-
-<Admonition title="Multiple choice 8" color="teal-light" width="100%">
-
-Using the table on the previous slide, which predictor has the strongest relationship with college GPA, holding the others constant?
-
-- **A)** Verbal SAT, because its scale has the largest numbers
-- **B)** Humanities credits, because its *t* value is in the middle
-- **C)** High school GPA: it has the largest standardized slope (β = .38)
-- **D)** Can't tell: the b's are in different units, so there's no way to compare
-
-</Admonition>
-
-:: right ::
-
-<Admonition title="Answer" color="green-light" width="100%" v-click>
-
-**C.** Standardized slopes put the predictors on the same scale. (A) confuses the size of the units with the strength of the relationship. (D) is right about the b's, which is exactly why we standardize.
-
-</Admonition>
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
----
-
-:: title ::
 # Overlapping predictors
 
 :: left ::
@@ -875,24 +1032,17 @@ The verbal SAT slope, with and without high school GPA in the model:
 </tbody>
 </table>
 
-<Admonition title="Multiple choice 9" color="teal-light" width="100%">
+<div class="text-[15px] leading-snug">
 
-Why did the SAT slope shrink when high school GPA was added?
+**Why did it shrink?** SAT and high school GPA overlap (*r* = .21): students with higher SATs tend to have higher high school GPAs. On its own, SAT gets credit for some of what high school GPA explains. Holding high school GPA constant removes that shared part, so the SAT slope gets smaller.
 
-- **A)** SAT and high school GPA overlap (*r* = .21): part of what SAT "explained" alone is also explained by high school GPA.
-- **B)** SAT stopped predicting college GPA.
-- **C)** High school GPA causes SAT scores.
-- **D)** Adding predictors always makes slopes smaller.
+SAT still predicts college GPA **over and above** high school GPA (*p* < .001): it adds something of its own.
 
-</Admonition>
+</div>
 
 :: right ::
 
-<Admonition title="Answer" color="green-light" width="100%" v-click>
 
-**A.** Holding high school GPA constant removes the shared part. SAT still predicts college GPA over and above high school GPA (*p* < .001), so (B) is wrong. (D): if predictors don't overlap, slopes barely change.
-
-</Admonition>
 
 <p v-click><StickyNote color="amber-light" title="When a slope disappears" width="100%">If a predictor's slope becomes non-significant once another is added, the two explain mostly the <b>same</b> variance. It doesn't mean the first predictor is unrelated to Y.</StickyNote></p>
 
@@ -924,6 +1074,225 @@ $$\hat{Y} = b_1X_1 + b_2X_2 + b_3(X_1 \times X_2) + a$$
 If b₃ is significant, the slope for X₁ differs depending on X₂. In R: `lm(depression ~ stress * support)`, the same `*` as in `aov()`.
 
 </p>
+
+---
+layout: section
+color: indigo-light
+align: lt
+---
+
+Part 4
+# Practice
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Practice: slope and intercept
+
+:: left ::
+
+$$\widehat{\text{College GPA}} = 0.555 \times \text{HS GPA} + 1.18$$
+
+<Admonition title="Multiple choice 3" color="teal-light" width="100%">
+
+What does the slope (0.555) mean?
+
+- **A)** College GPA is 55.5% of high school GPA.
+- **B)** Students whose high school GPA is 1 point higher are predicted to have a college GPA about 0.56 points higher.
+- **C)** Raising your high school GPA by 1 point will raise your college GPA by 0.56.
+- **D)** The correlation is .555.
+
+</Admonition>
+
+<Admonition title="Answer" color="green-light" width="100%" v-click>
+
+**B.** \(C) is causal. (D): the slope and *r* are different numbers (*r* = .45 here).
+
+</Admonition>
+
+:: right ::
+
+<p v-click>
+
+<Admonition title="Multiple choice 4" color="teal-light" width="100%">
+
+What does the intercept (1.18) mean here?
+
+- **A)** The average college GPA
+- **B)** The lowest possible college GPA
+- **C)** The college GPA of students who didn't attend high school
+- **D)** The predicted college GPA for a high school GPA of 0, which is far outside the data (the lowest was 2.34), so it isn't meaningful on its own
+
+</Admonition>
+
+</p>
+
+<p v-click><Admonition title="Answer" color="green-light" width="100%">
+
+**D.** The intercept is needed to place the line, but X = 0 is often impossible or outside the data. Interpret it cautiously.
+
+</Admonition></p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Practice: least squares
+
+:: left ::
+
+<Admonition title="Multiple choice 5" color="teal-light" width="100%">
+
+Which describes, in words, the regression line that OLS finds?
+
+- **A)** The line that makes the sum of squared differences between actual and predicted Y as small as possible
+- **B)** The line through the two most extreme points
+- **C)** The line with an equal number of points above and below it
+- **D)** The line with the largest slope
+
+</Admonition>
+
+:: right ::
+
+<Admonition title="Answer" color="green-light" width="100%" v-click>
+
+**A.** "Least squares" means the smallest SSE. (B) ignores every other point. \(C) describes a median-type line, not OLS.
+
+</Admonition>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Practice: reading `lm()` output
+
+:: left ::
+
+```text
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)  1.17985    0.26194   4.504 1.09e-05 ***
+hs_gpa       0.55501    0.07542   7.359 3.78e-12 ***
+Multiple R-squared:  0.1997
+```
+
+<Admonition title="Multiple choice 6" color="teal-light" width="100%">
+
+In the output, what does `Pr(>|t|) = 3.78e-12` in the `hs_gpa` row test?
+
+- **A)** Whether the intercept is 0
+- **B)** Whether college GPA is normally distributed
+- **C)** Whether the model predicts perfectly
+- **D)** Whether the population slope for high school GPA is 0; it almost certainly isn't
+
+</Admonition>
+
+<Admonition title="Answer" color="green-light" width="100%" v-click>
+
+**D.** Each row's *t* test asks whether that coefficient is 0 in the population. (A) is the `(Intercept)` row.
+
+</Admonition>
+
+:: right ::
+
+<p v-click>
+
+<Admonition title="Multiple choice 7" color="teal-light" width="100%">
+
+What does `Multiple R-squared: 0.1997` tell you?
+
+- **A)** High school GPA causes 20% of college GPA.
+- **B)** Predictions using high school GPA have 20% less squared error than just guessing the mean college GPA.
+- **C)** Predictions are right 20% of the time.
+- **D)** 20% of students were predicted correctly.
+
+</Admonition>
+
+</p>
+
+<p v-click><Admonition title="Answer" color="green-light" width="100%">
+
+**B.** That is the PRE definition of R². (A) is causal; \(C) and (D) treat it as an accuracy rate.
+
+</Admonition></p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Practice: which predictor?
+
+:: left ::
+
+<table class="compact-table text-sm">
+<thead><tr><th>Predictor</th><th>b</th><th>β</th></tr></thead>
+<tbody>
+<tr><td>High school GPA (0–4)</td><td>0.466</td><td>0.38</td></tr>
+<tr><td>Humanities credits (0–40)</td><td>0.016</td><td>0.25</td></tr>
+<tr><td>Verbal SAT (200–800)</td><td>0.001</td><td>0.20</td></tr>
+</tbody>
+</table>
+
+<Admonition title="Multiple choice 8" color="teal-light" width="100%">
+
+Using the table above, which predictor has the strongest relationship with college GPA, holding the others constant?
+
+- **A)** Verbal SAT, because its scale has the largest numbers
+- **B)** Humanities credits, because its *t* value is in the middle
+- **C)** High school GPA: it has the largest standardized slope (β = .38)
+- **D)** Can't tell: the b's are in different units, so there's no way to compare
+
+</Admonition>
+
+:: right ::
+
+<Admonition title="Answer" color="green-light" width="100%" v-click>
+
+**C.** Standardized slopes put the predictors on the same scale. (A) confuses the size of the units with the strength of the relationship. (D) is right about the b's, which is exactly why we standardize.
+
+</Admonition>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Practice: overlapping predictors
+
+:: left ::
+
+<Admonition title="Multiple choice 9" color="teal-light" width="100%">
+
+Hours of sleep predicts next-day mood: b = 0.8. When stress is added to the model, the sleep slope drops to 0.3 (still significant). Why?
+
+- **A)** Sleep stopped predicting mood.
+- **B)** Sleep and stress overlap: part of what sleep "explained" alone is also explained by stress.
+- **C)** Stress causes sleep.
+- **D)** Adding a predictor always cuts slopes in half.
+
+</Admonition>
+
+:: right ::
+
+<Admonition title="Answer" color="green-light" width="100%" v-click>
+
+**B.** Holding stress constant removes what sleep and stress share. Sleep still predicts mood over and above stress (A is wrong). \(C) is causal; (D): predictors that don't overlap barely change each other's slopes.
+
+</Admonition>
 
 ---
 layout: top-title-two-cols
@@ -1068,7 +1437,7 @@ align: lt
 </div>
 <div>
 
-**R² / proportionate reduction in error** — how much the line reduces error compared with predicting the mean; the proportion of variance explained.
+**R² / proportionate reduction in error** — how much the line reduces error compared with predicting the mean; the proportion of variance explained. Significance: an *F* test for the whole model, a *t* test for each slope.
 
 </div>
 <div>
