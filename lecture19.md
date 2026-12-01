@@ -31,6 +31,107 @@ align: lt
 - Office hours: Tuesdays, 8:45 – 10:45 a.m. (Kate); Wednesdays, 2:30 – 3:30 p.m. (Rola)
 - Discussion 13 (Wed. 12/9): course wrap-up & Exam 4 practice.
 - ==Course evaluations== are open.
+- Regression practice questions (with answers): **Lecture 18, slides 34–40**.
+
+---
+layout: section
+color: indigo-light
+align: lt
+---
+
+Finishing Lecture 18
+# Multiple regression: overlapping predictors and interactions
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Overlapping predictors
+
+:: left ::
+
+The verbal SAT slope, with and without high school GPA in the model:
+
+<table class="compact-table text-base">
+<thead><tr><th>Model</th><th>SAT slope (b)</th><th><i>p</i></th></tr></thead>
+<tbody>
+<tr><td>SAT alone</td><td>0.0017</td><td>&lt; .001</td></tr>
+<tr><td>SAT + high school GPA</td><td>0.0012</td><td>&lt; .001</td></tr>
+</tbody>
+</table>
+
+<div class="text-[15px] leading-snug">
+
+**Why did it shrink?** SAT and high school GPA overlap (*r* = .21): students with higher SATs tend to have higher high school GPAs. On its own, SAT gets credit for some of what high school GPA explains. Holding high school GPA constant removes that shared part, so the SAT slope gets smaller.
+
+SAT still predicts college GPA **over and above** high school GPA (*p* < .001): it adds something of its own.
+
+</div>
+
+:: right ::
+
+
+
+<p v-click><StickyNote color="amber-light" title="When a slope disappears" width="100%">If a predictor's slope becomes non-significant once another is added, the two explain mostly the <b>same</b> variance. It doesn't mean the first predictor is unrelated to Y.</StickyNote></p>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Interactions in regression
+
+:: content ::
+
+An **interaction** occurs when the effect of one predictor **depends on** the level of another: ==the relationship between X₁ and Y changes depending on X₂==. The same idea as in two-way ANOVA.
+
+<p v-click>
+
+**Example:** the relationship between stress and depression may depend on social support. Stress may predict depression strongly for people with little support and weakly for people with a lot (support "buffers" stress).
+
+</p>
+
+<p v-click>
+
+To test it, add an **interaction term**, the product of the two predictors:
+
+$$\hat{Y} = b_1X_1 + b_2X_2 + b_3(X_1 \times X_2) + a$$
+
+If b₃ is significant, the slope for X₁ differs depending on X₂. In R: `lm(depression ~ stress * support)`, the same `*` as in `aov()`.
+
+</p>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Regression practice: on your own
+
+:: content ::
+
+The regression practice questions are at the end of **Lecture 18 (slides 34–40)**, with answers:
+
+- Slope and intercept
+- Least squares
+- Reading `lm()` output
+- Which predictor matters most (standardized slopes)
+- Overlapping predictors
+- Interpreting b, R², and a non-significant slope
+
+<div class="flex flex-col items-start mt-4">
+<SpeechBubble color="amber-light" shape="round" position="bl" maxWidth="30rem">
+Regression is on Exam 4. Work through these before the review on Tuesday.
+</SpeechBubble>
+<div class="ml-2 -mt-1"><IceCream :size="60" mood="excited" color="#FDA7DC" /></div>
+</div>
 
 ---
 layout: top-title
@@ -43,7 +144,7 @@ align: lt
 
 :: content ::
 
-Eighteen lectures of tools. Today is the last new material, in three parts:
+That finishes regression. The rest of today is the last new material of the course, in three parts:
 
 <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
 <div class="border-2 border-gray-300 rounded-lg p-3"><b>1. The core idea, one more time</b><br/>Every test statistic is a signal-to-noise ratio. Why that is the thing to remember.</div>
