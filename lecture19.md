@@ -150,7 +150,7 @@ If b₃ is significant, the slope for X₁ differs depending on X₂. In R: `lm(
 
 :: right ::
 
-<img src="/images/lecture19/interaction_regression.png" alt="Left: depression rises with stress at the same rate for low and high support, parallel lines. Right: steep line for low support, nearly flat for high support" class="h-92 mx-auto"/>
+<img src="/images/lecture19/interaction_regression.png" alt="Left: depression rises with stress at the same rate for low and high support, parallel lines. Right: steep line for low support, nearly flat for high support" class="block mx-auto max-w-full max-h-92 w-auto h-auto object-contain"/>
 
 <div class="text-xs text-gray-500 text-center">Illustration with made-up data.</div>
 
@@ -194,7 +194,7 @@ align: lt
 
 :: content ::
 
-<div class="grid grid-cols-3 gap-3 text-[13px] leading-snug">
+<div class="grid grid-cols-4 gap-3 text-[13px] leading-snug">
 <div class="border-2 border-gray-300 rounded-lg p-2">
 
 **Prediction, not causation.** Predictor (X) and outcome (Y), not IV and DV: the data are usually observational.
@@ -203,11 +203,6 @@ align: lt
 <div class="border-2 border-gray-300 rounded-lg p-2">
 
 **The line, $\hat{Y} = bX + a$.** b: change in predicted Y per 1-unit increase in X. a: predicted Y when X = 0 (interpret only if X = 0 is meaningful).
-
-</div>
-<div class="border-2 border-gray-300 rounded-lg p-2">
-
-**Where b comes from.** b = *r* × *s*<sub>Y</sub>/*s*<sub>X</sub>: the correlation in the units of the data. Same sign as *r*; *r* = 0 means b = 0.
 
 </div>
 <div class="border-2 border-gray-300 rounded-lg p-2">
@@ -243,6 +238,75 @@ align: lt
 </div>
 
 ---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Correlation vs. regression
+
+:: left ::
+
+<div class="text-[15px] leading-snug">
+
+### Correlation
+- Measures the **strength and direction** of a linear relationship: how X and Y vary together relative to how much each varies on its own
+- **Symmetric:** *r*(X, Y) = *r*(Y, X)
+- Ranges from −1 to +1; **unitless**
+- Describes the association; no prediction
+
+</div>
+
+:: right ::
+
+<div class="text-[15px] leading-snug">
+
+<div v-click>
+
+### Regression
+- **Predicts Y from X** with the line that minimizes squared prediction errors
+- **Asymmetric:** predicting Y from X gives a different line than predicting X from Y
+- The slope can be any number; **units matter**. A slope can be tiny even when *r* is strong, if X is measured in big units.
+- Used for prediction
+
+</div>
+
+<div v-click>
+
+**Both** detect a linear relationship if there is one, and both are tested against H₀: no linear association (*r* = 0, slope = 0). The test statistic depends on the **effect size** and the **sample size**: larger samples have more power to detect smaller effects.
+
+</div>
+
+</div>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# ANOVA and regression: the same idea
+
+:: content ::
+
+- ANOVA is a special case of regression in which the predictor is ==categorical== (group membership).
+- ANOVA asks: is the variance **between** group means large compared with the variance **within** groups? In regression terms: does knowing someone's **group** help **predict** their score?
+
+<p v-click>
+
+- Both split the outcome's variance into ==the part the predictors explain== and the part left over (error). η² and R² are the same kind of number: explained ÷ total.
+
+</p>
+
+<p v-click>
+
+- Both can handle several predictors (factors in ANOVA, variables in regression), interactions, and designs that mix within- and between-subjects variables.
+
+</p>
+
+---
 layout: top-title
 color: indigo-light
 align: lt
@@ -257,8 +321,8 @@ That finishes regression. The rest of today is the last new material of the cour
 
 <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
 <div class="border-2 border-gray-300 rounded-lg p-3"><b>1. The core idea, one more time</b><br/>Every test statistic is a signal-to-noise ratio. Why that is the thing to remember.</div>
-<div class="border-2 border-gray-300 rounded-lg p-3"><b>2. One last family of tests</b><br/>Outcomes that are categories, not numbers: chi-square and other non-parametric tests.</div>
-<div class="border-2 border-indigo-400 bg-indigo-50 rounded-lg p-3"><b>3. When the machinery is misused</b><br/>p-hacking, the replication crisis, and what honest science looks like now. The most important part of today.</div>
+<div class="border-2 border-indigo-400 bg-indigo-50 rounded-lg p-3"><b>2. One last family of tests</b><br/>Outcomes that are categories, not numbers: chi-square and other non-parametric tests.</div>
+<div class="border-2 border-gray-300 rounded-lg p-3"><b>3. When the machinery is misused</b><br/>p-hacking, the replication crisis, and what honest science looks like now. The most important part of today.</div>
 </div>
 
 <p v-click>
@@ -269,6 +333,32 @@ That finishes regression. The rest of today is the last new material of the cour
 </div>
 
 </p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Review: why do we need inferential statistics?
+
+:: left ::
+
+- We almost always observe **samples**, not whole populations. A sample is a subset of the population we care about.
+- We want to make **inferences** about the population. When we test a treatment for depression, we want to know whether it works for people with depression in general, not just for the people in our study.
+
+:: right ::
+
+<div v-click>
+
+**Samples vary**, for many reasons:
+- **Sampling error:** random differences from one sample to the next
+- **Measurement error:** imprecision in our measures
+- **Individual differences:** real variability among people
+- **True population effects:** the differences we actually care about!
+
+</div>
 
 ---
 layout: top-title
@@ -294,6 +384,7 @@ align: lt
 <p v-click>
 
 - The key question: **Is the signal strong enough relative to the noise to conclude that there is a real effect in the population?**
+- Our ==test statistics== quantify this signal-to-noise ratio.
 
 </p>
 
@@ -305,6 +396,161 @@ align: lt
 </div>
 
 </p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Signal and noise in practice
+
+:: left ::
+
+**How we quantify signal**
+- Differences between group means (*t* tests, ANOVA)
+- Strength of association (correlation, regression slopes)
+
+:: right ::
+
+**How we quantify noise**
+- Standard deviation
+- Standard error
+- Within-group variance (MS<sub>Within</sub>)
+- Residual error in regression
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Tests we've covered: means
+
+:: content ::
+
+<div class="grid grid-cols-2 gap-3 text-[13px] leading-snug">
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**z test**<br/><span class="text-indigo-600 italic">Does our sample mean come from a population with a known mean?</span>
+
+- Population SD (σ) must be **known** (rare in practice)
+- Null world: the standard normal distribution
+- e.g., a new teaching method vs. test scores from prior years with known μ and σ
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Single-sample t test**<br/><span class="text-indigo-600 italic">Same question, but σ is unknown</span>
+
+- σ is **estimated** from the sample SD (s)
+- Null world: the *t* distribution, with wider tails than z
+- e.g., does average sleep in a sample differ from the recommended 8 hours?
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Paired-samples t test**<br/><span class="text-indigo-600 italic">Do two related measurements differ?</span>
+
+- Two measurements from the **same people**
+- Works on **difference scores** (e.g., post − pre) and tests whether their mean differs from 0
+- e.g., fitness before vs. after a training program
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Independent-samples t test**<br/><span class="text-indigo-600 italic">Do the means of two separate groups differ?</span>
+
+- Two **different groups** of people
+- Pools the variance from both groups
+- e.g., blood pressure on a new drug vs. placebo
+
+</div>
+</div>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Tests we've covered: ANOVA
+
+:: content ::
+
+<div class="grid grid-cols-3 gap-3 text-[13px] leading-snug">
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**One-way between-groups ANOVA**<br/><span class="text-indigo-600 italic">Do the means of 3+ independent groups differ?</span>
+
+- *F* = between-group variance (signal) ÷ within-group variance (noise)
+- A significant *F* says some means differ; **post-hoc tests** (e.g., Tukey) say which
+- e.g., do three teaching methods produce different average scores?
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**One-way repeated-measures ANOVA**<br/><span class="text-indigo-600 italic">Do the means of 3+ related measurements differ?</span>
+
+- 3+ conditions in the **same people**
+- Removes each person's overall level (subject variability) from the noise, so it is more powerful
+- e.g., reaction times to three kinds of stimuli in the same participants
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Factorial (two-way) ANOVA**<br/><span class="text-indigo-600 italic">Do groups defined by 2+ IVs differ?</span>
+
+- Tests each **main effect** and the **interaction**
+- An interaction: the effect of one IV **depends on** the level of the other
+- e.g., effects of drug type and dosage on symptoms
+
+</div>
+</div>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Tests we've covered: relationships
+
+:: content ::
+
+<div class="grid grid-cols-3 gap-3 text-[13px] leading-snug">
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Correlation**<br/><span class="text-indigo-600 italic">Are two numeric variables linearly related?</span>
+
+- Pearson's *r*: **strength** and **direction** of the association
+- Tested by converting *r* to a *t* statistic; significance depends on *r* **and** N
+- e.g., study time and exam scores
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Simple linear regression**<br/><span class="text-indigo-600 italic">Can we predict Y from X?</span>
+
+- Best-fit line Ŷ = bX + a, found by minimizing squared errors
+- Gives the slope, intercept and residuals; unstandardized (b) or standardized (β) slopes
+- Model fit (R²) and a significance test for the slope
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Multiple regression**<br/><span class="text-indigo-600 italic">Can we predict Y from several Xs at once?</span>
+
+- Tests each predictor's **unique** contribution, holding the others constant
+- Can include interaction terms
+- Extensions handle categorical predictors (dummy coding) and within-subjects variables (mixed-effects models)
+
+</div>
+</div>
 
 ---
 layout: top-title
@@ -422,7 +668,11 @@ align: lt
 
 :: content ::
 
+<div class="text-[15px] leading-snug">
+
 - Used when the **outcome is a category**: which dining hall, which hand, yes or no. The data are **counts** in each category, not scores.
+- They play the role for categorical outcomes that *t* tests and ANOVA play for numeric ones.
+- Two main types: **goodness-of-fit** (one categorical variable) and the **test of independence** (two categorical variables).
 - The test compares the counts we **observed** with the counts we would **expect** if $H_0$ were true:
 
 $$\chi^2 = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}$$
@@ -434,7 +684,59 @@ $$\chi^2 = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}$$
 
 </p>
 
+</div>
+
 <p v-click><StickyNote color="green-light" title="Six steps, again" width="60%">State hypotheses, choose α, find the null world, compute the statistic, compare, decide. Only the arithmetic changed.</StickyNote></p>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Chi-square goodness-of-fit test
+
+:: content ::
+
+- Used with **one categorical variable**: do the counts in each category match an expected distribution?
+- Compares the **observed** count in each category with the count **expected** from a theory, often that every category is equally common (a uniform distribution).
+
+<p v-click>
+
+- **H₀:** the observed frequencies match the expected frequencies. **H₁:** they don't.
+- Large discrepancies between observed and expected → a large χ² → reject H₀.
+- **Null world:** the chi-square distribution with **df = k − 1** (k = number of categories).
+- In R: `chisq.test()`
+
+</p>
+
+<p v-click><StickyNote color="green-light" title="Examples" width="70%">Are the colors in a bag of Skittles really equally common? Count each color and compare with equal expected counts. Or: are your top 5 Spotify artists played equally often?</StickyNote></p>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Chi-square test of independence
+
+:: content ::
+
+- Used with **two categorical variables**: are they **associated**?
+- The counts go in a table with one variable's categories as rows and the other's as columns.
+
+<p v-click>
+
+- **H₀:** the two variables are independent (no association): the proportions in each column are the same in every row.
+- **H₁:** the variables are associated.
+- The **expected** counts are what each cell would hold if H₀ were true, based on the row and column totals.
+- **Null world:** chi-square distribution with **df = (rows − 1) × (columns − 1)**. In R: `chisq.test(table(x, y))`
+
+</p>
+
+<p v-click><StickyNote color="green-light" title="Example" width="70%">Is voting preference (Democrat, Republican, Independent) associated with age group (18–29, 30–44, 45–60, 60+)?</StickyNote></p>
 
 ---
 layout: top-title-two-cols
@@ -481,8 +783,6 @@ Reject $H_0$: the counts are nowhere near equal, $\chi^2(2) = 89.8$, $p < .001$.
 
 </Admonition></p>
 
-<p v-click><StickyNote color="amber-light" title="Try it in this room" width="100%">Count the room, then compare to Adelaide. (45 people, expected 15 each.)</StickyNote></p>
-
 ---
 layout: top-title-two-cols
 color: indigo-light
@@ -523,7 +823,7 @@ Reject $H_0$: $\chi^2(2) = 19.3$, $p < .001$. Half of the left-handers put the l
 
 </Admonition></p>
 
-<p v-click><StickyNote color="amber-light" title="About that warning" width="100%">Only 18 left-handers, so two <i>expected</i> counts are below 5, and the chi-square null world is a rough approximation. The fix is Fisher's exact test, <code>fisher.test()</code>: p = .0001, same conclusion. An assumption check, like Lecture 12's.</StickyNote></p>
+<p v-click><StickyNote color="amber-light" title="About that warning" width="100%">Only 18 left-handers, so two <i>expected</i> counts are below 5 and R warns that the approximation may be off. Here χ² is so far past the cutoff that the conclusion is safe; in a borderline case, it wouldn't be.</StickyNote></p>
 
 ---
 layout: top-title
@@ -571,30 +871,23 @@ chisq.test(c(4, 52), p = c(1/200, 199/200))
 
 :: right ::
 
-<Admonition title="Question" color="teal-light" width="100%">
+<p v-click>
 
-Can we trust this χ² test? Look at the expected counts.
+**Reject H₀:** 4 twins is far more than the 0.28 we'd expect by chance, χ²(1) = 49.7, *p* < .001.
 
-</Admonition>
-
-<p v-click><Admonition title="Answer" color="green-light" width="100%">
-
-Not really. With 56 senators, chance predicts only 0.28 twins, far below 5, so the chi-square null world is a poor approximation (that's the warning).
-
-</Admonition></p>
+</p>
 
 <p v-click>
 
-The exact test for one proportion counts every way 56 people could include 4+ twins:
-
-```r
-binom.test(4, 56, p = 1/200, alternative = "greater")
-#> p-value = 0.0001865
-```
-
-Four twins is very unlikely by chance, *p* < .001. Why twins win elections is another question: this is observational data.
+Why twins win elections is another question: this is observational data, so the test can't tell us.
 
 </p>
+
+<div v-click class="text-xs text-gray-500 mt-4">
+
+**Aside:** R's warning is because the expected count (0.28) is below 5, so this *p* value is only approximate. With a result this extreme, the conclusion doesn't change.
+
+</div>
 
 ---
 layout: top-title-two-cols
@@ -824,6 +1117,36 @@ columns: is-7-5
 layout: top-title-two-cols
 color: indigo-light
 align: lt-lt-lt
+---
+
+:: title ::
+# p-hacking, by name
+
+:: left ::
+
+==**p-hacking**==: changing the data or the analysis until a result is statistically significant (p < .05). Common forms:
+
+- **Cherry-picking:** reporting only the data points or analyses that support the conclusion
+- **Data dredging:** running many analyses that weren't planned, which raises the chance of a false positive
+- **Post-hoc hypothesizing (HARKing):** making up the hypothesis after seeing the data
+
+:: right ::
+
+<div v-click>
+
+**Example.** A researcher tests a new anxiety drug on 20 people: p = .08. Then they:
+- add 10 more participants → p = .04
+- exclude 2 "outliers" → p = .03
+- test several other outcome measures → one has p = .02
+
+and report only the final, significant result.
+
+</div>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
 columns: is-6-6
 ---
 
@@ -832,7 +1155,7 @@ columns: is-6-6
 
 :: left ::
 
-**The study.** 20 Penn undergraduates listened to either the Beatles' *When I'm Sixty-Four* or *Kalimba* (the sample track that came with Windows 7). Afterward they reported their birth date. Controlling for their father's age, the people who had heard *When I'm Sixty-Four* were nearly 1.5 years **younger** (adjusted M = 20.1 vs. 21.5 years), $F(1, 17) = 4.92$, $p = .040$.
+**The study** (Simmons, Nelson & Simonsohn, 2011). 20 Penn undergraduates listened to either the Beatles' *When I'm Sixty-Four* or *Kalimba* (the sample track that came with Windows 7). Afterward they reported their birth date. Controlling for their father's age, the people who had heard *When I'm Sixty-Four* were nearly 1.5 years **younger** (adjusted M = 20.1 vs. 21.5 years), $F(1, 17) = 4.92$, $p = .040$.
 
 <Admonition title="Question" color="teal-light" width="100%">
 
@@ -850,7 +1173,7 @@ Everything. A song cannot change your birth date. The authors ran it on purpose,
 
 <p v-click>
 
-**What they actually did** (disclosed in the same paper):
+**How the authors got this result.** Later in the same paper, Simmons and colleagues revealed everything they had done while running this study:
 
 - Ran a **third song condition** and dropped it.
 - Measured **many** other outcomes.
@@ -923,6 +1246,28 @@ What fraction admitted to *not reporting all of a study's outcome measures*?
 </div>
 
 <div class="text-xs text-gray-500 mt-1">John, Loewenstein & Prelec (2012), <i>Psychological Science</i>; self-admission rates, control condition.</div>
+
+</p>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Why is p-hacking a problem?
+
+:: content ::
+
+- It **increases false positives** (Type I errors): the 5% promise becomes 20%, 40%, 60%.
+- It undermines the **credibility** of research findings.
+- It leads to wrong conclusions and **wasted resources**: other labs build on effects that aren't there.
+- It erodes **public trust** in science.
+
+<p v-click>
+
+- It is a major contributor to the =="replication crisis"== in psychology and other fields.
 
 </p>
 
@@ -1145,13 +1490,20 @@ columns: is-7-5
 
 :: left ::
 
+<div class="text-[15px] leading-snug">
+
 - ==**Preregistration**==: write down the hypothesis, sample size, outcome, exclusion rules and analysis *before* collecting data, on a public registry (OSF, AsPredicted). Every fork in the garden is now closed.
 - ==**Registered reports**==: journals review and accept the plan before the results exist, so "it didn't work" gets published too.
 - **Report everything**: all conditions, measures and exclusions. Exploratory analyses are fine, labeled as exploratory.
 - **Effect sizes and confidence intervals**, not just p (Lecture 11).
+- **Correct for multiple comparisons** when you do run many tests (Lecture 15).
 - **Share data and code**, so anyone can rerun the analysis.
 
+</div>
+
 :: right ::
+
+<div class="text-[15px] leading-snug">
 
 <p v-click>
 
@@ -1161,8 +1513,11 @@ columns: is-7-5
 - Reproducibility: the analysis can be checked.
 - Honest null results enter the literature.
 - Researcher degrees of freedom are spent *before* the data can influence them.
+- Findings build on each other: cumulative knowledge, fewer questionable research practices.
 
 </p>
+
+</div>
 
 <p v-click><StickyNote color="green-light" title="You already did this" width="100%">In Discussion 4 you wrote a research question and a hypothesis before running a single test, and you reported one planned test. That is a small preregistration.</StickyNote></p>
 
