@@ -11,7 +11,7 @@ exportFilename: ps211_fall2026_lecture19
 
 # PS 211: Introduction to Experimental Design
 ## Fall 2026 · Section C1
-### Lecture 19: Research Ethics, Chi-Square & Non-Parametric Tests
+### Lecture 19: Chi-Square, Non-Parametric Tests & Research Ethics
 
 ---
 layout: top-title
@@ -25,7 +25,6 @@ align: lt
 :: content ::
 - Reminder: our second ==Data Write-Up== (ANOVA-based) is due **this coming Tuesday, December 8** at 11:59 p.m. — don't leave it to the last minute!
 - ==Exam 4== is on **Thursday, Dec. 10** during class. **There will be no make-ups.**
-   - Review sheet will be posted today or tomorrow.
     - Focuses on Lectures 15 - 19.
     - **NO MAKE-UPS**
 - Office hours: Tuesdays, 8:45 – 10:45 a.m. (Kate); Wednesdays, 2:30 – 3:30 p.m. (Rola)
@@ -46,6 +45,38 @@ Finishing Lecture 18
 layout: top-title-two-cols
 color: indigo-light
 align: lt-lt-lt
+columns: is-6-6
+---
+
+:: title ::
+# Last time: regression in one slide
+
+:: left ::
+
+<div class="text-[15px] leading-snug">
+
+**Simple regression** predicts an outcome (Y) from a predictor (X) with a line: $\hat{Y} = bX + a$
+
+- **Slope (b):** how much predicted Y changes when X goes up 1 unit. For GPA: b = 0.555.
+- **Intercept (a):** predicted Y when X = 0 (often outside the data).
+- **Least squares:** the line with the smallest sum of squared prediction errors.
+- **R²:** the proportion of variance in Y the line explains (.20 for GPA).
+
+**Multiple regression** uses 2+ predictors. Each slope is that predictor's relationship with Y **holding the others constant**. Standardized slopes (β) put predictors in SD units so they can be compared.
+
+</div>
+
+:: right ::
+
+<img src="/images/lecture18/slope_rise_run.png" alt="GPA regression line: 1 point higher in high school GPA predicts 0.555 points higher college GPA" class="w-full mx-auto"/>
+
+<div class="text-xs text-gray-500 mt-1">First-year college GPA vs. high school GPA, 219 students (Lecture 18).</div>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+columns: is-6-6
 ---
 
 :: title ::
@@ -73,20 +104,29 @@ SAT still predicts college GPA **over and above** high school GPA (*p* < .001): 
 
 :: right ::
 
+<img src="/images/lecture19/overlap_venn.png" alt="Venn diagram: college GPA overlaps with high school GPA and verbal SAT; part of the overlap with college GPA is shared by both predictors" class="w-3/5 mx-auto"/>
 
+<div class="text-[13px] leading-snug">
+
+Each circle is a variable's variance. On its own, SAT gets credit for its pink slice **and** the orange shared slice. With high school GPA in the model, SAT's slope reflects only the **pink** slice.
+
+</div>
 
 <p v-click><StickyNote color="amber-light" title="When a slope disappears" width="100%">If a predictor's slope becomes non-significant once another is added, the two explain mostly the <b>same</b> variance. It doesn't mean the first predictor is unrelated to Y.</StickyNote></p>
 
 ---
-layout: top-title
+layout: top-title-two-cols
 color: indigo-light
-align: lt
+align: lt-lt-lt
+columns: is-6-6
 ---
 
 :: title ::
 # Interactions in regression
 
-:: content ::
+:: left ::
+
+<div class="text-[15px] leading-snug">
 
 An **interaction** occurs when the effect of one predictor **depends on** the level of another: ==the relationship between X₁ and Y changes depending on X₂==. The same idea as in two-way ANOVA.
 
@@ -105,6 +145,16 @@ $$\hat{Y} = b_1X_1 + b_2X_2 + b_3(X_1 \times X_2) + a$$
 If b₃ is significant, the slope for X₁ differs depending on X₂. In R: `lm(depression ~ stress * support)`, the same `*` as in `aov()`.
 
 </p>
+
+</div>
+
+:: right ::
+
+<img src="/images/lecture19/interaction_regression.png" alt="Left: depression rises with stress at the same rate for low and high support, parallel lines. Right: steep line for low support, nearly flat for high support" class="h-92 mx-auto"/>
+
+<div class="text-xs text-gray-500 text-center">Illustration with made-up data.</div>
+
+
 
 ---
 layout: top-title
@@ -140,6 +190,65 @@ align: lt
 ---
 
 :: title ::
+# Regression: the key concepts
+
+:: content ::
+
+<div class="grid grid-cols-3 gap-3 text-[13px] leading-snug">
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Prediction, not causation.** Predictor (X) and outcome (Y), not IV and DV: the data are usually observational.
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**The line, $\hat{Y} = bX + a$.** b: change in predicted Y per 1-unit increase in X. a: predicted Y when X = 0 (interpret only if X = 0 is meaningful).
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Where b comes from.** b = *r* × *s*<sub>Y</sub>/*s*<sub>X</sub>: the correlation in the units of the data. Same sign as *r*; *r* = 0 means b = 0.
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Least squares.** The best line makes the sum of squared residuals (Y − Ŷ) as small as possible. The **standard error of the estimate** is the typical prediction error.
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**R² (PRE).** How much the line cuts error compared with predicting the mean for everyone; the proportion of variance explained. An effect size, like η².
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Significance.** An *F* test for the whole model, a *t* test for each slope. With one predictor they're the same test (and the same *p* as the correlation).
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Multiple regression.** 2+ predictors; each slope holds the others constant. Overlapping predictors share variance, so slopes shrink when a correlated predictor is added.
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Standardized slopes (β).** Slopes in SD units, so predictors on different scales can be compared. With one predictor, β = *r*.
+
+</div>
+<div class="border-2 border-gray-300 rounded-lg p-2">
+
+**Interactions.** Add the product X₁ × X₂. If its slope is significant, the effect of X₁ depends on X₂, the same idea as in two-way ANOVA.
+
+</div>
+</div>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
 # Where we are: the last lecture
 
 :: content ::
@@ -148,15 +257,15 @@ That finishes regression. The rest of today is the last new material of the cour
 
 <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
 <div class="border-2 border-gray-300 rounded-lg p-3"><b>1. The core idea, one more time</b><br/>Every test statistic is a signal-to-noise ratio. Why that is the thing to remember.</div>
-<div class="border-2 border-indigo-400 bg-indigo-50 rounded-lg p-3"><b>2. When the machinery is misused</b><br/>p-hacking, the replication crisis, and what honest science looks like now. The most important part of today.</div>
-<div class="border-2 border-gray-300 rounded-lg p-3"><b>3. One last family of tests</b><br/>Outcomes that are categories, not numbers: chi-square and other non-parametric tests.</div>
+<div class="border-2 border-gray-300 rounded-lg p-3"><b>2. One last family of tests</b><br/>Outcomes that are categories, not numbers: chi-square and other non-parametric tests.</div>
+<div class="border-2 border-indigo-400 bg-indigo-50 rounded-lg p-3"><b>3. When the machinery is misused</b><br/>p-hacking, the replication crisis, and what honest science looks like now. The most important part of today.</div>
 </div>
 
 <p v-click>
 
 <div class="flex items-center gap-4 mt-6">
 <IceCream :size="80" mood="excited" color="#FDA7DC" />
-<SpeechBubble color="amber-light" shape="round" position="l" maxWidth="36rem">Tuesday is the Exam 4 review and Wednesday's Discussion 13 is Exam 4 practice, so part 3 stays light. Part 2 is the one to take with you.</SpeechBubble>
+<SpeechBubble color="amber-light" shape="round" position="l" maxWidth="36rem">Tuesday is the Exam 4 review and Wednesday's Discussion 13 is Exam 4 practice, so part 2 stays light. Part 3 is the one to take with you.</SpeechBubble>
 </div>
 
 </p>
@@ -198,50 +307,47 @@ align: lt
 </p>
 
 ---
-layout: top-title-two-cols
+layout: top-title
 color: indigo-light
-align: lt-lt-lt
+align: lt
 ---
 
 :: title ::
-# Review: Standard Deviation and Standard Error
+# Every test so far
 
-::left::
+:: content ::
 
-### **Standard Deviation (SD)**
-- One measure of the **spread of individual scores** (variability) in a sample/population
-- High SD: lots of variability among individuals
-- Low SD: individuals are similar to each other
+<table class="compact-table text-[11px] leading-tight">
+<thead><tr><th>Test</th><th>Question</th><th>IV / predictor</th><th>DV / outcome</th><th>Test statistic</th><th>Effect size</th><th>R</th></tr></thead>
+<tbody>
+<tr><td><b>z test</b></td><td>Is a sample mean different from a known μ (σ known)?</td><td>—</td><td>Numeric</td><td>z = (M − μ) / σ<sub>M</sub></td><td>d</td><td><code>pnorm()</code></td></tr>
+<tr><td><b>Single-sample <i>t</i></b></td><td>Same, but σ estimated from the sample</td><td>—</td><td>Numeric</td><td><i>t</i>, df = n − 1</td><td>d</td><td><code>t.test(x, mu = )</code></td></tr>
+<tr><td><b>Paired-samples <i>t</i></b></td><td>Do two conditions differ, same people?</td><td>Categorical, 2 levels (within)</td><td>Numeric</td><td><i>t</i>, df = n<sub>pairs</sub> − 1</td><td>d</td><td><code>t.test(paired = TRUE)</code></td></tr>
+<tr><td><b>Independent-samples <i>t</i></b></td><td>Do two separate groups differ?</td><td>Categorical, 2 levels (between)</td><td>Numeric</td><td><i>t</i>, df = n₁ + n₂ − 2</td><td>d</td><td><code>t.test(var.equal = TRUE)</code></td></tr>
+<tr><td><b>One-way ANOVA</b></td><td>Do 3+ separate groups differ?</td><td>Categorical, 3+ levels (between)</td><td>Numeric</td><td><i>F</i>(k − 1, N − k)</td><td>η²</td><td><code>aov(dv ~ group)</code></td></tr>
+<tr><td><b>Repeated-measures ANOVA</b></td><td>Do 3+ conditions differ, same people?</td><td>Categorical, 3+ levels (within)</td><td>Numeric</td><td><i>F</i>(k − 1, (k − 1)(n − 1))</td><td>partial η²</td><td><code>aov(+ Error())</code></td></tr>
+<tr><td><b>Two-way ANOVA</b></td><td>Two main effects and an interaction</td><td>2 categorical IVs</td><td>Numeric</td><td>3 <i>F</i>s, shared MS<sub>Within</sub></td><td>η² per effect</td><td><code>aov(dv ~ a * b)</code></td></tr>
+<tr><td><b>Correlation</b></td><td>Do two numeric variables go together?</td><td>Numeric</td><td>Numeric</td><td><i>r</i>, tested with <i>t</i>, df = N − 2</td><td><i>r</i>, <i>r</i>²</td><td><code>cor.test()</code></td></tr>
+<tr><td><b>Regression</b></td><td>Can X (or several Xs) predict Y?</td><td>Numeric (1 or more)</td><td>Numeric</td><td><i>t</i> per slope; <i>F</i> for the model</td><td>R², β</td><td><code>lm()</code></td></tr>
+<tr class="text-gray-400"><td><b>χ² goodness-of-fit</b></td><td>Do counts match what H₀ predicts?</td><td>—</td><td>Categorical (1 variable)</td><td colspan="3"><i>today</i></td></tr>
+<tr class="text-gray-400"><td><b>χ² test of independence</b></td><td>Are two categorical variables related?</td><td>Categorical</td><td>Categorical</td><td colspan="3"><i>today</i></td></tr>
+</tbody>
+</table>
 
-<p v-click>
+<div class="text-[14px] mt-2">
 
-- When there is more variability in the data, it is harder to detect true effects (signal) because the noise is larger.
+Every row: a numeric outcome, and a test statistic that is **signal ÷ noise**. The last two rows are what's left: outcomes that are **categories**, so there are no means to compare.
 
-</p>
+</div>
 
-<p v-click>
+---
+layout: section
+color: indigo-light
+align: lt
+---
 
-*Example: High variability in anxiety levels can make it more challenging to identify whether a treatment is effective, as the noise (individual differences) may obscure the signal (treatment effect).*
-
-</p>
-
-::right::
-
-<p v-click>
-
-### **Standard Error (SE)**
-- Equal to the SD of the sampling distribution of the mean.
-- Describes **how much sample means vary** across repeated samples. Quantifies uncertainty in our estimate of the population mean.
-- Answers the question: *If we took many samples from the same population, how much would their means differ from each other?*
-
-</p>
-
-<p v-click>
-
-- Formula:
-  **SE = SD / √n**
-
-</p>
+Part 2. One last family of tests...
+# Categorical outcomes: chi-square and non-parametric tests
 
 ---
 layout: top-title
@@ -251,15 +357,354 @@ align: lt
 
 :: title ::
 
-# Why Sample Size Matters
+# Assumptions of Parametric Tests
+
+:: content ::
+The tests we have discussed so far assume that:
+- Data are randomly sampled
+- Observations are independent
+- Distribution of scores (or residuals) in the population is **approximately normal**
+- Outcome variable is ==numeric==
+    - Interval or ratio scale
+    - Not ordinal or categorical
+
+<p v-click>
+
+- When assumptions hold: parametric tests are powerful.
+- When badly violated: results can be biased.
+
+</p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+columns: is-5-7
+---
+
+:: title ::
+# Non-parametric tests
+
+:: left ::
+
+- Make **no assumption** that scores follow a normal (or any particular) distribution. They work with **ranks** (which score was biggest, second biggest...) or **counts** instead of raw scores.
+- Reach for them when the sample is small and clearly skewed, the outcome is ordinal (rankings, Likert items), there are extreme outliers, or the outcome is a **category** rather than a number.
+
+<p v-click><StickyNote color="amber-light" title="The trade" width="100%">Fewer assumptions, less power. When a parametric test's assumptions hold, use it.</StickyNote></p>
+
+:: right ::
+
+<div class="text-sm">
+
+**Rank-based twins of the tests you know** (do not memorize; just know they exist)
+
+- Independent-samples *t* → Mann–Whitney *U*; paired-samples *t* → Wilcoxon signed-rank
+- One-way ANOVA → Kruskal–Wallis; repeated-measures ANOVA → Friedman
+- Pearson *r* → Spearman's ρ
+
+**For categorical outcomes** (next)
+
+| Question | Test |
+|---|---|
+| One categorical variable: do the counts match a prediction? | **Chi-square goodness-of-fit** |
+| Two categorical variables: are they related? | **Chi-square test of independence** |
+
+</div>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Chi-square tests: counts instead of means
 
 :: content ::
 
-- Remember, test statistics depend on both effect size (signal) and variability (noise).
-- **Sample size (n)** directly affects the standard error (SE):
-  **SE = SD / √n**
-- Larger samples reduce the SD of the sampling distribution (SE), making our estimates more precise.
-- This reduces noise in our signal-to-noise ratio, and makes it easier to detect true effects.
+- Used when the **outcome is a category**: which dining hall, which hand, yes or no. The data are **counts** in each category, not scores.
+- The test compares the counts we **observed** with the counts we would **expect** if $H_0$ were true:
+
+$$\chi^2 = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}$$
+
+<p v-click>
+
+- Same shape as every test so far: a **signal** (how far the observed counts are from $H_0$'s prediction) over **noise** (how big the expected counts are). Big discrepancies give a big $\chi^2$ and a small p.
+- The null world is the **chi-square distribution**; its df come from the number of categories, not the number of people.
+
+</p>
+
+<p v-click><StickyNote color="green-light" title="Six steps, again" width="60%">State hypotheses, choose α, find the null world, compute the statistic, compare, decide. Only the arithmetic changed.</StickyNote></p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+columns: is-6-6
+---
+
+:: title ::
+# Goodness-of-fit: which hand ends up on top?
+
+:: left ::
+
+Clap your hands. Which hand is on top: left, right, or neither?
+
+**Real data:** 236 statistics students at the University of Adelaide were asked exactly this (Venables & Ripley; R's `MASS::survey`).
+
+| | Left | Neither | Right |
+|---|:---:|:---:|:---:|
+| Observed | 39 | 50 | 147 |
+| Expected if $H_0$ (all equal) | 78.7 | 78.7 | 78.7 |
+
+<Admonition title="Question" color="teal-light" width="100%">
+
+$H_0$: the three answers are equally common. Before running it: does the table look like $H_0$?
+
+</Admonition>
+
+:: right ::
+
+<p v-click>
+
+```r
+chisq.test(table(survey$Clap))
+#>  Chi-squared test for given probabilities
+#> X-squared = 89.805, df = 2, p-value < 2.2e-16
+```
+
+</p>
+
+<p v-click><Admonition title="Answer" color="green-light" width="100%">
+
+Reject $H_0$: the counts are nowhere near equal, $\chi^2(2) = 89.8$, $p < .001$. Most people put the right hand on top. df = 3 categories − 1.
+
+</Admonition></p>
+
+<p v-click><StickyNote color="amber-light" title="Try it in this room" width="100%">Count the room, then compare to Adelaide. (45 people, expected 15 each.)</StickyNote></p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+columns: is-6-6
+---
+
+:: title ::
+# Independence: does your writing hand predict it?
+
+:: left ::
+
+Same students, two categorical variables: **writing hand** and **hand on top**.
+
+| | Left on top | Neither | Right on top |
+|---|:---:|:---:|:---:|
+| Left-handed (18) | 9 | 5 | 4 |
+| Right-handed (217) | 29 | 45 | 143 |
+
+$H_0$: which hand ends up on top is **unrelated** to which hand you write with. If so, the two rows should have the same *proportions*.
+
+:: right ::
+
+<p v-click>
+
+```r
+chisq.test(table(survey$W.Hnd, survey$Clap))
+#>  Pearson's Chi-squared test
+#> X-squared = 19.252, df = 2, p-value = 6.598e-05
+#> Warning: Chi-squared approximation may be incorrect
+```
+
+</p>
+
+<p v-click><Admonition title="Answer" color="green-light" width="100%">
+
+Reject $H_0$: $\chi^2(2) = 19.3$, $p < .001$. Half of the left-handers put the left hand on top; one in eight right-handers do. df = (rows − 1) × (columns − 1).
+
+</Admonition></p>
+
+<p v-click><StickyNote color="amber-light" title="About that warning" width="100%">Only 18 left-handers, so two <i>expected</i> counts are below 5, and the chi-square null world is a rough approximation. The fix is Fisher's exact test, <code>fisher.test()</code>: p = .0001, same conclusion. An assumption check, like Lecture 12's.</StickyNote></p>
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# A puzzle from the news: twins in the Senate
+
+:: content ::
+
+<img src="/images/lecture15/senate_twins.png" alt="WAPT News graphic: Senate Democrats Scott Colom, Mark Kelly, Patty Murray, and Brian Schatz, each of whom has an identical twin" class="w-7/12 mx-auto rounded"/>
+
+<div class="text-center mt-3">
+
+With Scott Colom's win in Mississippi, **4 of the 56 Democratic senators are identical twins**. About **1 in 200 people** is an identical twin.<br/>Are identical twins more likely to become Democratic senators? The outcome is a **category** (twin or not), so we count.
+
+</div>
+
+<div class="text-xs text-gray-500 text-center mt-2">Image and story: Ware (2026, Nov. 12), "Scott Colom's win adds a fourth identical twin to Senate Democrats," WAPT News.</div>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+columns: is-6-6
+---
+
+:: title ::
+# Twins in the Senate: goodness-of-fit
+
+:: left ::
+
+| | Twin | Not a twin |
+|---|:---:|:---:|
+| Observed | 4 | 52 |
+| Expected if $H_0$ (1 in 200) | 0.28 | 55.72 |
+
+```r
+chisq.test(c(4, 52), p = c(1/200, 199/200))
+#> X-squared = 49.671, df = 1, p-value = 1.818e-12
+#> Warning: Chi-squared approximation may be incorrect
+```
+
+:: right ::
+
+<Admonition title="Question" color="teal-light" width="100%">
+
+Can we trust this χ² test? Look at the expected counts.
+
+</Admonition>
+
+<p v-click><Admonition title="Answer" color="green-light" width="100%">
+
+Not really. With 56 senators, chance predicts only 0.28 twins, far below 5, so the chi-square null world is a poor approximation (that's the warning).
+
+</Admonition></p>
+
+<p v-click>
+
+The exact test for one proportion counts every way 56 people could include 4+ twins:
+
+```r
+binom.test(4, 56, p = 1/200, alternative = "greater")
+#> p-value = 0.0001865
+```
+
+Four twins is very unlikely by chance, *p* < .001. Why twins win elections is another question: this is observational data.
+
+</p>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Limitations of Non-Parametric Tests
+
+:: left ::
+
+### Disadvantages
+- Lower power
+- Cannot model complex designs easily
+- Harder to interpret effect sizes
+
+
+::right::
+
+### Advantages
+- Fewer assumptions
+- More robust to outliers
+- Useful for ordinal or categorical variables
+- Still allow valid inference in messy real-world data
+
+---
+layout: top-title
+color: indigo-light
+align: lt
+---
+
+:: title ::
+# Every test in the course
+
+:: content ::
+
+<table class="compact-table text-[11px] leading-tight">
+<thead><tr><th>Test</th><th>Question</th><th>IV / predictor</th><th>DV / outcome</th><th>Test statistic</th><th>Effect size</th><th>R</th></tr></thead>
+<tbody>
+<tr><td><b>z test</b></td><td>Is a sample mean different from a known μ (σ known)?</td><td>—</td><td>Numeric</td><td>z = (M − μ) / σ<sub>M</sub></td><td>d</td><td><code>pnorm()</code></td></tr>
+<tr><td><b>Single-sample <i>t</i></b></td><td>Same, but σ estimated from the sample</td><td>—</td><td>Numeric</td><td><i>t</i>, df = n − 1</td><td>d</td><td><code>t.test(x, mu = )</code></td></tr>
+<tr><td><b>Paired-samples <i>t</i></b></td><td>Do two conditions differ, same people?</td><td>Categorical, 2 levels (within)</td><td>Numeric</td><td><i>t</i>, df = n<sub>pairs</sub> − 1</td><td>d</td><td><code>t.test(paired = TRUE)</code></td></tr>
+<tr><td><b>Independent-samples <i>t</i></b></td><td>Do two separate groups differ?</td><td>Categorical, 2 levels (between)</td><td>Numeric</td><td><i>t</i>, df = n₁ + n₂ − 2</td><td>d</td><td><code>t.test(var.equal = TRUE)</code></td></tr>
+<tr><td><b>One-way ANOVA</b></td><td>Do 3+ separate groups differ?</td><td>Categorical, 3+ levels (between)</td><td>Numeric</td><td><i>F</i>(k − 1, N − k)</td><td>η²</td><td><code>aov(dv ~ group)</code></td></tr>
+<tr><td><b>Repeated-measures ANOVA</b></td><td>Do 3+ conditions differ, same people?</td><td>Categorical, 3+ levels (within)</td><td>Numeric</td><td><i>F</i>(k − 1, (k − 1)(n − 1))</td><td>partial η²</td><td><code>aov(+ Error())</code></td></tr>
+<tr><td><b>Two-way ANOVA</b></td><td>Two main effects and an interaction</td><td>2 categorical IVs</td><td>Numeric</td><td>3 <i>F</i>s, shared MS<sub>Within</sub></td><td>η² per effect</td><td><code>aov(dv ~ a * b)</code></td></tr>
+<tr><td><b>Correlation</b></td><td>Do two numeric variables go together?</td><td>Numeric</td><td>Numeric</td><td><i>r</i>, tested with <i>t</i>, df = N − 2</td><td><i>r</i>, <i>r</i>²</td><td><code>cor.test()</code></td></tr>
+<tr><td><b>Regression</b></td><td>Can X (or several Xs) predict Y?</td><td>Numeric (1 or more)</td><td>Numeric</td><td><i>t</i> per slope; <i>F</i> for the model</td><td>R², β</td><td><code>lm()</code></td></tr>
+<tr class="bg-indigo-50"><td><b>χ² goodness-of-fit</b></td><td>Do counts match what H₀ predicts?</td><td>—</td><td>Categorical (1 variable)</td><td>χ², df = categories − 1</td><td>—</td><td><code>chisq.test(counts)</code></td></tr>
+<tr class="bg-indigo-50"><td><b>χ² test of independence</b></td><td>Are two categorical variables related?</td><td>Categorical</td><td>Categorical</td><td>χ², df = (rows − 1)(cols − 1)</td><td>—</td><td><code>chisq.test(table)</code></td></tr>
+</tbody>
+</table>
+
+<div class="text-[14px] mt-2">
+
+Choosing a test: **what kind of outcome** (numeric or categorical)? **What kind of predictor**, and how many levels? **Same people or different people?**
+
+</div>
+
+---
+layout: top-title-two-cols
+color: indigo-light
+align: lt-lt-lt
+---
+
+:: title ::
+# Multiple choice practice: which test?
+
+:: left ::
+
+<Admonition title="Multiple choice 1" color="teal-light" width="100%">
+
+A researcher asks 200 BU students which dining hall they prefer (Marciano, Warren, West) and wants to know whether the three are equally popular. Which test?
+
+- **A)** Chi-square goodness-of-fit.
+- **B)** One-way ANOVA.
+- **C)** Independent-samples *t* test.
+- **D)** Chi-square test of independence.
+
+</Admonition>
+
+<Admonition title="Answer" color="green-light" width="100%" v-click>
+
+**A.** One categorical variable, counts in three categories, compared with a prediction (equal thirds). No means anywhere, so no *t* or *F*.
+
+</Admonition>
+
+:: right ::
+
+<p v-click>
+
+<Admonition title="Multiple choice 2" color="teal-light" width="100%">
+
+She then asks whether dining-hall preference is related to whether the student lives on East or West Campus. Which test?
+
+- **A)** Repeated-measures ANOVA.
+- **B)** Pearson correlation.
+- **C)** Chi-square goodness-of-fit.
+- **D)** Chi-square test of independence.
+
+</Admonition>
+
+</p>
+
+<p v-click><Admonition title="Answer" color="green-light" width="100%">
+
+**D.** Two categorical variables (preference, campus); the question is whether they are associated. Correlation needs two numeric variables.
+
+</Admonition></p>
 
 ---
 layout: section
@@ -267,7 +712,7 @@ color: indigo-light
 align: lt
 ---
 
-Part 2. When the machinery gets misused...
+Part 3. When the machinery gets misused...
 # Research ethics: p-hacking and the replication crisis
 
 ---
@@ -732,7 +1177,7 @@ align: lt-lt-lt
 
 :: left ::
 
-<Admonition title="Multiple choice 1" color="teal-light" width="100%">
+<Admonition title="Multiple choice 3" color="teal-light" width="100%">
 
 A researcher measures eight outcomes, finds that one differs between groups at $p = .03$, and writes the paper as if that outcome had been the hypothesis from the start. What is the main problem?
 
@@ -753,7 +1198,7 @@ A researcher measures eight outcomes, finds that one differs between groups at $
 
 <p v-click>
 
-<Admonition title="Multiple choice 2" color="teal-light" width="100%">
+<Admonition title="Multiple choice 4" color="teal-light" width="100%">
 
 Which of these would **not** help reduce false positives?
 
@@ -773,338 +1218,6 @@ Which of these would **not** help reduce false positives?
 </Admonition></p>
 
 ---
-layout: section
-color: indigo-light
-align: lt
----
-
-Part 3. One last family of tests...
-# Categorical outcomes: chi-square and non-parametric tests
-
----
-layout: top-title
-color: indigo-light
-align: lt
----
-
-:: title ::
-
-# Assumptions of Parametric Tests
-
-:: content ::
-The tests we have discussed so far assume that:
-- Data are randomly sampled
-- Observations are independent
-- Distribution of scores (or residuals) in the population is **approximately normal**
-- Outcome variable is ==numeric==
-    - Interval or ratio scale
-    - Not ordinal or categorical
-
-<p v-click>
-
-- When assumptions hold: parametric tests are powerful.
-- When badly violated: results can be biased.
-
-</p>
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
-columns: is-5-7
----
-
-:: title ::
-# Non-parametric tests
-
-:: left ::
-
-- Make **no assumption** that scores follow a normal (or any particular) distribution. They work with **ranks** (which score was biggest, second biggest...) or **counts** instead of raw scores.
-- Reach for them when the sample is small and clearly skewed, the outcome is ordinal (rankings, Likert items), there are extreme outliers, or the outcome is a **category** rather than a number.
-
-<p v-click><StickyNote color="amber-light" title="The trade" width="100%">Fewer assumptions, less power. When a parametric test's assumptions hold, use it.</StickyNote></p>
-
-:: right ::
-
-<div class="text-sm">
-
-**Rank-based twins of the tests you know** (do not memorize; just know they exist)
-
-- Independent-samples *t* → Mann–Whitney *U*; paired-samples *t* → Wilcoxon signed-rank
-- One-way ANOVA → Kruskal–Wallis; repeated-measures ANOVA → Friedman
-- Pearson *r* → Spearman's ρ
-
-**For categorical outcomes** (the rest of today)
-
-| Question | Test |
-|---|---|
-| One categorical variable: do the counts match a prediction? | **Chi-square goodness-of-fit** |
-| Two categorical variables: are they related? | **Chi-square test of independence** |
-
-</div>
-
----
-layout: top-title
-color: indigo-light
-align: lt
----
-
-:: title ::
-# Chi-square tests: counts instead of means
-
-:: content ::
-
-- Used when the **outcome is a category**: which dining hall, which hand, yes or no. The data are **counts** in each category, not scores.
-- The test compares the counts we **observed** with the counts we would **expect** if $H_0$ were true:
-
-$$\chi^2 = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}$$
-
-<p v-click>
-
-- Same shape as every test so far: a **signal** (how far the observed counts are from $H_0$'s prediction) over **noise** (how big the expected counts are). Big discrepancies give a big $\chi^2$ and a small p.
-- The null world is the **chi-square distribution**; its df come from the number of categories, not the number of people.
-
-</p>
-
-<p v-click><StickyNote color="green-light" title="Six steps, again" width="60%">State hypotheses, choose α, find the null world, compute the statistic, compare, decide. Only the arithmetic changed.</StickyNote></p>
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
-columns: is-6-6
----
-
-:: title ::
-# Goodness-of-fit: which hand ends up on top?
-
-:: left ::
-
-Clap your hands. Which hand is on top: left, right, or neither?
-
-**Real data:** 236 statistics students at the University of Adelaide were asked exactly this (Venables & Ripley; R's `MASS::survey`).
-
-| | Left | Neither | Right |
-|---|:---:|:---:|:---:|
-| Observed | 39 | 50 | 147 |
-| Expected if $H_0$ (all equal) | 78.7 | 78.7 | 78.7 |
-
-<Admonition title="Question" color="teal-light" width="100%">
-
-$H_0$: the three answers are equally common. Before running it: does the table look like $H_0$?
-
-</Admonition>
-
-:: right ::
-
-<p v-click>
-
-```r
-chisq.test(table(survey$Clap))
-#>  Chi-squared test for given probabilities
-#> X-squared = 89.805, df = 2, p-value < 2.2e-16
-```
-
-</p>
-
-<p v-click><Admonition title="Answer" color="green-light" width="100%">
-
-Reject $H_0$: the counts are nowhere near equal, $\chi^2(2) = 89.8$, $p < .001$. Most people put the right hand on top. df = 3 categories − 1.
-
-</Admonition></p>
-
-<p v-click><StickyNote color="amber-light" title="Try it in this room" width="100%">Count the room, then compare to Adelaide. (45 people, expected 15 each.)</StickyNote></p>
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
-columns: is-6-6
----
-
-:: title ::
-# Independence: does your writing hand predict it?
-
-:: left ::
-
-Same students, two categorical variables: **writing hand** and **hand on top**.
-
-| | Left on top | Neither | Right on top |
-|---|:---:|:---:|:---:|
-| Left-handed (18) | 9 | 5 | 4 |
-| Right-handed (217) | 29 | 45 | 143 |
-
-$H_0$: which hand ends up on top is **unrelated** to which hand you write with. If so, the two rows should have the same *proportions*.
-
-:: right ::
-
-<p v-click>
-
-```r
-chisq.test(table(survey$W.Hnd, survey$Clap))
-#>  Pearson's Chi-squared test
-#> X-squared = 19.252, df = 2, p-value = 6.598e-05
-#> Warning: Chi-squared approximation may be incorrect
-```
-
-</p>
-
-<p v-click><Admonition title="Answer" color="green-light" width="100%">
-
-Reject $H_0$: $\chi^2(2) = 19.3$, $p < .001$. Half of the left-handers put the left hand on top; one in eight right-handers do. df = (rows − 1) × (columns − 1).
-
-</Admonition></p>
-
-<p v-click><StickyNote color="amber-light" title="About that warning" width="100%">Only 18 left-handers, so two <i>expected</i> counts are below 5, and the chi-square null world is a rough approximation. The fix is Fisher's exact test, <code>fisher.test()</code>: p = .0001, same conclusion. An assumption check, like Lecture 12's.</StickyNote></p>
-
----
-layout: top-title
-color: indigo-light
-align: lt
----
-
-:: title ::
-# A puzzle from the news: twins in the Senate
-
-:: content ::
-
-<img src="/images/lecture15/senate_twins.png" alt="WAPT News graphic: Senate Democrats Scott Colom, Mark Kelly, Patty Murray, and Brian Schatz, each of whom has an identical twin" class="w-7/12 mx-auto rounded"/>
-
-<div class="text-center mt-3">
-
-With Scott Colom's win in Mississippi, **4 of the 56 Democratic senators are identical twins**. About **1 in 200 people** is an identical twin.<br/>Are identical twins more likely to become Democratic senators? The outcome is a **category** (twin or not), so we count.
-
-</div>
-
-<div class="text-xs text-gray-500 text-center mt-2">Image and story: Ware (2026, Nov. 12), "Scott Colom's win adds a fourth identical twin to Senate Democrats," WAPT News.</div>
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
-columns: is-6-6
----
-
-:: title ::
-# Twins in the Senate: goodness-of-fit
-
-:: left ::
-
-| | Twin | Not a twin |
-|---|:---:|:---:|
-| Observed | 4 | 52 |
-| Expected if $H_0$ (1 in 200) | 0.28 | 55.72 |
-
-```r
-chisq.test(c(4, 52), p = c(1/200, 199/200))
-#> X-squared = 49.671, df = 1, p-value = 1.818e-12
-#> Warning: Chi-squared approximation may be incorrect
-```
-
-:: right ::
-
-<Admonition title="Question" color="teal-light" width="100%">
-
-Can we trust this χ² test? Look at the expected counts.
-
-</Admonition>
-
-<p v-click><Admonition title="Answer" color="green-light" width="100%">
-
-Not really. With 56 senators, chance predicts only 0.28 twins, far below 5, so the chi-square null world is a poor approximation (that's the warning).
-
-</Admonition></p>
-
-<p v-click>
-
-The exact test for one proportion counts every way 56 people could include 4+ twins:
-
-```r
-binom.test(4, 56, p = 1/200, alternative = "greater")
-#> p-value = 0.0001865
-```
-
-Four twins is very unlikely by chance, *p* < .001. Why twins win elections is another question: this is observational data.
-
-</p>
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
----
-
-:: title ::
-# Limitations of Non-Parametric Tests
-
-:: left ::
-
-### Disadvantages
-- Lower power
-- Cannot model complex designs easily
-- Harder to interpret effect sizes
-
-
-::right::
-
-### Advantages
-- Fewer assumptions
-- More robust to outliers
-- Useful for ordinal or categorical variables
-- Still allow valid inference in messy real-world data
-
----
-layout: top-title-two-cols
-color: indigo-light
-align: lt-lt-lt
----
-
-:: title ::
-# Multiple choice practice: which test?
-
-:: left ::
-
-<Admonition title="Multiple choice 1" color="teal-light" width="100%">
-
-A researcher asks 200 BU students which dining hall they prefer (Marciano, Warren, West) and wants to know whether the three are equally popular. Which test?
-
-- **A)** Chi-square goodness-of-fit.
-- **B)** One-way ANOVA.
-- **C)** Independent-samples *t* test.
-- **D)** Chi-square test of independence.
-
-</Admonition>
-
-<Admonition title="Answer" color="green-light" width="100%" v-click>
-
-**A.** One categorical variable, counts in three categories, compared with a prediction (equal thirds). No means anywhere, so no *t* or *F*.
-
-</Admonition>
-
-:: right ::
-
-<p v-click>
-
-<Admonition title="Multiple choice 2" color="teal-light" width="100%">
-
-She then asks whether dining-hall preference is related to whether the student lives on East or West Campus. Which test?
-
-- **A)** Repeated-measures ANOVA.
-- **B)** Pearson correlation.
-- **C)** Chi-square goodness-of-fit.
-- **D)** Chi-square test of independence.
-
-</Admonition>
-
-</p>
-
-<p v-click><Admonition title="Answer" color="green-light" width="100%">
-
-**D.** Two categorical variables (preference, campus); the question is whether they are associated. Correlation needs two numeric variables.
-
-</Admonition></p>
-
----
 layout: top-title
 color: indigo-light
 align: lt
@@ -1116,6 +1229,16 @@ align: lt
 :: content ::
 
 <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-base">
+<div>
+
+**Non-parametric test** — a test that does not assume a normal distribution; uses ranks or counts. Fewer assumptions, less power.
+
+</div>
+<div>
+
+**Chi-square tests** — observed vs. expected *counts*. Goodness-of-fit: one categorical variable. Test of independence: are two categorical variables related?
+
+</div>
 <div>
 
 **p-hacking** — trying analyses until one gives p < .05 and reporting only that one. Breaks the 5% promise.
@@ -1134,16 +1257,6 @@ align: lt
 <div>
 
 **Replication crisis** — most published psychology findings tested in 2015 did not replicate (36 of 100). Preregistration, registered reports and open data are the response.
-
-</div>
-<div>
-
-**Non-parametric test** — a test that does not assume a normal distribution; uses ranks or counts. Fewer assumptions, less power.
-
-</div>
-<div>
-
-**Chi-square tests** — observed vs. expected *counts*. Goodness-of-fit: one categorical variable. Test of independence: are two categorical variables related?
 
 </div>
 </div>
